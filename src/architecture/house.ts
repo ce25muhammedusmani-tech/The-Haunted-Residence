@@ -307,9 +307,9 @@ const exteriorLights: ExteriorLightSpec[] = [
 // Three glowing candies are hidden in furniture you can also talk to. The house
 // itself is the guide: approach an object and press F to hear what it remembers.
 const collectibles: CollectibleSpec[] = [
-  { id: "candy-living-sofa", label: "Sofa candy", clue: "The sofa whispers that something sweet is wedged beneath its cushions.", position: { x: 8.45, y: 1.2, z: 5.58 }, confidence: "ESTIMATED" },
-  { id: "candy-child-bed", label: "Child bedroom candy", clue: "The child's bed creaks — a candy is hidden in its linens.", position: { x: 2.0, y: 4.85, z: 13.25 }, confidence: "ESTIMATED" },
-  { id: "candy-master-bed", label: "Master bedroom candy", clue: "The master bed sighs; a candy glows among the top-floor sheets.", position: { x: 9.35, y: 8.45, z: 13.18 }, confidence: "ESTIMATED" },
+  { id: "candy-living-sofa", label: "Sofa candy", clue: "The sofa whispers that something sweet is wedged beneath its cushions.", position: { x: 8.45, y: 1.55, z: 5.58 }, confidence: "ESTIMATED" },
+  { id: "candy-dining-table", label: "Dining table candy", clue: "The dining table rattles — a candy gleams between the place settings.", position: { x: 9.9, y: 1.35, z: 10.55 }, confidence: "ESTIMATED" },
+  { id: "candy-first-sofa", label: "First-floor sofa candy", clue: "The upstairs lounge chair creaks — a candy glints beside its cushions.", position: { x: 10.55, y: 5.0, z: 4.9 }, confidence: "ESTIMATED" },
 ];
 
 const talkables: TalkableSpec[] = [

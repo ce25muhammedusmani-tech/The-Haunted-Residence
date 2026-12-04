@@ -31,23 +31,29 @@ function Candy({ position, color, nearby, segments }: CandyProps) {
   const group = useRef<Group>(null);
   const orbit = useRef<Group>(null);
   const halo = useRef<Mesh>(null);
+  const beam = useRef<Mesh>(null);
   const baseY = position[1];
   const seed = useRef(position[0] * 1.7 + position[2] * 0.6);
 
   useFrame((state, delta) => {
     if (!group.current) return;
     const time = state.clock.elapsedTime;
-    group.current.position.y = baseY + Math.sin(time * 1.8 + seed.current) * 0.1;
+    group.current.position.y = baseY + Math.sin(time * 1.8 + seed.current) * 0.14;
     group.current.rotation.y += delta * 1.2;
     if (orbit.current) {
       orbit.current.rotation.y += delta * 2.6;
       orbit.current.rotation.z = Math.sin(time * 1.4 + seed.current) * 0.24;
     }
     if (halo.current) {
-      const pulse = 1 + Math.sin(time * 3.1 + seed.current) * 0.12;
+      const pulse = 1 + Math.sin(time * 3.1 + seed.current) * 0.14;
       halo.current.scale.setScalar(pulse);
     }
-    const target = nearby ? 1.3 : 1;
+    if (beam.current) {
+      const beamPulse = 0.55 + Math.sin(time * 2.2 + seed.current) * 0.1;
+      (beam.current.material as MeshBasicMaterial).opacity = beamPulse;
+      beam.current.scale.set(1, 1 + Math.sin(time * 1.6 + seed.current) * 0.06, 1);
+    }
+    const target = nearby ? 1.35 : 1.15;
     const scale = group.current.scale.x;
     group.current.scale.setScalar(scale + (target - scale) * Math.min(1, delta * 8));
   });
@@ -55,30 +61,43 @@ function Candy({ position, color, nearby, segments }: CandyProps) {
   return (
     <group ref={group} position={position}>
       <mesh castShadow={false} receiveShadow={false}>
-        <sphereGeometry args={[0.23, segments, Math.max(8, segments - 4)]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={2.4} roughness={0.3} metalness={0.1} toneMapped={false} />
+        <sphereGeometry args={[0.3, segments, Math.max(8, segments - 4)]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={3.2} roughness={0.25} metalness={0.1} toneMapped={false} />
       </mesh>
-      <mesh position={[0.32, 0, 0]} rotation={[0, 0, -Math.PI / 2]} castShadow={false} receiveShadow={false}>
-        <coneGeometry args={[0.14, 0.22, 10]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.4} roughness={0.5} toneMapped={false} />
+      <mesh position={[0.4, 0, 0]} rotation={[0, 0, -Math.PI / 2]} castShadow={false} receiveShadow={false}>
+        <coneGeometry args={[0.17, 0.26, 10]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.8} roughness={0.5} toneMapped={false} />
       </mesh>
-      <mesh position={[-0.32, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow={false} receiveShadow={false}>
-        <coneGeometry args={[0.14, 0.22, 10]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.4} roughness={0.5} toneMapped={false} />
+      <mesh position={[-0.4, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow={false} receiveShadow={false}>
+        <coneGeometry args={[0.17, 0.26, 10]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.8} roughness={0.5} toneMapped={false} />
       </mesh>
       <mesh ref={halo}>
-        <sphereGeometry args={[0.52, 12, 12]} />
-        <meshBasicMaterial color={color} transparent opacity={0.16} depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
+        <sphereGeometry args={[0.75, 12, 12]} />
+        <meshBasicMaterial color={color} transparent opacity={0.22} depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.44, 0.012, 8, 32]} />
-        <meshBasicMaterial color={color} transparent opacity={0.55} depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
+        <torusGeometry args={[0.58, 0.018, 8, 32]} />
+        <meshBasicMaterial color={color} transparent opacity={0.75} depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
+      </mesh>
+      {/* Vertical beacon so candies are easy to spot across the room/floor. */}
+      <mesh ref={beam} position={[0, 1.3, 0]} castShadow={false} receiveShadow={false}>
+        <cylinderGeometry args={[0.07, 0.2, 2.6, 10, 1, true]} />
+        <meshBasicMaterial color={color} transparent opacity={0.7} depthWrite={false} blending={AdditiveBlending} toneMapped={false} side={2} />
+      </mesh>
+      <mesh position={[0, 2.7, 0]} castShadow={false} receiveShadow={false}>
+        <sphereGeometry args={[0.16, 10, 10]} />
+        <meshBasicMaterial color="#fff6cf" transparent opacity={1} depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
+      </mesh>
+      <mesh position={[0, 0.02, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow={false} receiveShadow={false}>
+        <ringGeometry args={[0.35, 0.7, 32]} />
+        <meshBasicMaterial color={color} transparent opacity={0.35} depthWrite={false} blending={AdditiveBlending} toneMapped={false} side={2} />
       </mesh>
       <group ref={orbit}>
         {ORBIT_ANGLES.map((angle) => (
-          <mesh key={angle} position={[Math.cos(angle) * 0.45, Math.sin(angle * 3) * 0.16, Math.sin(angle) * 0.45]}>
-            <sphereGeometry args={[0.032, 6, 6]} />
-            <meshBasicMaterial color="#fff4c9" transparent opacity={0.9} toneMapped={false} />
+          <mesh key={angle} position={[Math.cos(angle) * 0.58, Math.sin(angle * 3) * 0.18, Math.sin(angle) * 0.58]}>
+            <sphereGeometry args={[0.04, 6, 6]} />
+            <meshBasicMaterial color="#fff4c9" transparent opacity={0.95} toneMapped={false} />
           </mesh>
         ))}
       </group>

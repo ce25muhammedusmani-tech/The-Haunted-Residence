@@ -45,25 +45,17 @@ The Haunted Residence is an official **Kiroween 2026** hackathon project (Costum
 
 ## Screenshots / Gallery
 
-> Add/replace screenshots for judges. Recommended: landing page, candy hunt gameplay, stairs up/down, inspector, mobile.
-
 ### Main Screens
 
-| Landing Page (Haunting UI) | Candy Hunt Gameplay | Inspector / Structure View |
+| Front Court / Ghost Encounter | Haunted Residence Exterior | Landing Screen |
 |---|---|---|
-| ![Landing screen](docs/screenshots/landing.jpg) | ![Walkthrough view](docs/screenshots/walkthrough.jpg) | ![Structure inspector](docs/screenshots/inspector.jpg) |
+| ![Front court ghost encounter](docs/screenshots/01-front-court-ghost-encounter.png) | ![Haunted residence exterior](docs/screenshots/02-haunted-residence-exterior.png) | ![Haunted residence landing screen](docs/screenshots/03-haunted-residence-landing-screen.png) |
 
-### More Screens (add as you capture)
+### More Screens
 
-| Scene | Preview |
+| Stair Core | Ground Floor |
 |---|---|
-| Landing page close-up | _Add screenshot: `docs/screenshots/landing-page.jpg`_ |
-| Front gate / exterior | _Add screenshot: `docs/screenshots/front-gate.jpg`_ |
-| Living room / interior | _Add screenshot: `docs/screenshots/interior.jpg`_ |
-| Stair climb / descent | _Add screenshot: `docs/screenshots/stairs.jpg`_ |
-| Candy pickup / furniture clue | _Add screenshot: `docs/screenshots/candy-clue.jpg`_ |
-| Victory screen | _Add screenshot: `docs/screenshots/victory.jpg`_ |
-| Mobile controls | _Add screenshot: `docs/screenshots/mobile.jpg`_ |
+| ![Haunted residence stair core](docs/screenshots/04-haunted-residence-stair-core.png) | ![Haunted residence ground floor](docs/screenshots/05-haunted-residence-ground-floor.png) |
 
 ---
 
