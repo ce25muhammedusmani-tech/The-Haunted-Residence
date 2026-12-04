@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "architecture-guard",
+      "description": "Run build checks and confirm the assumptions register after architecture data changes.",
+      "trigger": "PostFileSave",
+      "matcher": "(dimensions|house)\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "Architecture data changed. Run `npm run build`, then check that docs/ASSUMPTIONS.md still describes the decision and change trigger for the edited dimension or structure. If it does not, update the matching assumption row in the same change set. Also re-run the route validation if the edit affects stairs, slabs, openings, walls or navigation dimensions."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "navigation-route-check",
+      "description": "Remind the agent to re-verify the walkthrough route after navigation changes.",
+      "trigger": "PostFileSave",
+      "matcher": "src[\\\\/]navigation[\\\\/].*",
+      "action": {
+        "type": "agent",
+        "prompt": "Navigation code changed. Re-run `validateWalkthroughRoute()` and confirm it still reaches every waypoint including both stair descents and `backyard-pool`. Then verify walls, floors and stairs with the documented manual route before handing off."
+      }
+    }
+  ]
+}

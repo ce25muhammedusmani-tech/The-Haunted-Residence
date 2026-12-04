@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "precommit-typecheck",
+      "description": "Run the production build and review the diff before committing.",
+      "trigger": "UserPromptSubmit",
+      "matcher": "(?i)\\bcommit\\b",
+      "action": {
+        "type": "agent",
+        "prompt": "Before creating any commit, run `npm run build`, inspect `git status`, `git diff` and `git log --oneline -10`, and stage only intended files. Never commit secrets or use force push unless explicitly asked."
+      }
+    }
+  ]
+}
